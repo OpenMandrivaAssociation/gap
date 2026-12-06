@@ -123,10 +123,10 @@ Both syntax highlighting and indentation are supported.
 
 %prep
 %setup -q -n %{gapdirname}
-%patch0
-%patch1
-%patch2
-%patch3
+%patch 0
+%patch 1
+%patch 2
+%patch 3
 
 # Replace the CFLAGS and find the math functions
 sed -re "s|(gp_cv_prog_cc_cdynoptions=)\"-fpic -Wall -O2|\1\"\$RPM_OPT_FLAGS -fPIC -D_FILE_OFFSET_BITS=64 -DSYS_DEFAULT_PATHS='\"%{gapdir}\"'|" \
